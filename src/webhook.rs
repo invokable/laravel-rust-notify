@@ -49,6 +49,7 @@ impl Webhook {
 impl Webhook {
     fn request(url: String, message: &WebhookMessage) -> PendingRequest {
         client::post(url)
+            .redact_url()
             .headers(message.headers.iter().cloned())
             .json(message.payload())
     }
