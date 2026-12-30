@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-notify"
-version = "0.1.0"
+version = "0.5.0"
 edition = "2024"
 description = "Additional notification channels (Discord, LINE, Telegram, webhooks, ...) for Laravel for Rust."
 license = "MIT"
@@ -9,6 +9,7 @@ keywords = ["laravel", "notifications", "discord", "line", "telegram"]
 categories = ["web-programming"]
 exclude = [
     ".github/*",
+    ".agents/*",
 ]
 
 [features]
