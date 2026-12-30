@@ -91,14 +91,7 @@ per recipient with the `channels` method, queue like built-in channels,
 and are recorded by `notification::fake()` — see the
 [notifications guide](https://github.com/laravel/rust-framework/blob/0.x/docs/notifications.md).
 
-The generic webhook channel POSTs the message's JSON payload to its route
-with `Content-Type: application/json`. Add headers with `.header(name,
-value)` for authentication or other receiver-specific requirements. Empty
-routes are skipped. No environment variables or payload shape are imposed;
-signing and retry policy are intentionally left out because webhook
-receivers have differing requirements (queued notifications still use
-Laravel's standard channel delivery behavior).
-
+### Discord
 Discord messages can carry embeds and file attachments, and arbitrary
 webhook options through `with` — Components v2 needs the `flags` option
 (`1 << 15`) alongside `components`:
@@ -117,6 +110,15 @@ DiscordMessage::new("see attached")
     .embed(serde_json::json!({ "title": "Report" }))
     .file(DiscordAttachment::new(csv_bytes, "report.csv"))
 ```
+
+### Webhook
+The generic webhook channel POSTs the message's JSON payload to its route
+with `Content-Type: application/json`. Add headers with `.header(name,
+value)` for authentication or other receiver-specific requirements. Empty
+routes are skipped. No environment variables or payload shape are imposed;
+signing and retry policy are intentionally left out because webhook
+receivers have differing requirements (queued notifications still use
+Laravel's standard channel delivery behavior).
 
 ## License
 
