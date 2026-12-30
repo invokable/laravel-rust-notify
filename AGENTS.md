@@ -4,8 +4,9 @@ Laravel for Rust 向け通知チャネルを1つのcrateにまとめたパッケ
 
 ## まず読むもの
 
-- 公式ドキュメント: [laravel/rust-framework の docs/notifications.md](https://github.com/laravel/rust-framework/blob/0.x/docs/notifications.md)（`0.x` ブランチ）。パッケージチャネルの仕組み、ルート、キュー、テスト（fake）はここが正です。
-- 既存コード: `src/lib.rs`（登録）と `src/discord.rs` / `src/line.rs` / `src/telegram.rs`（チャネル）。構成の参考にしてよいです。
+- スキル: [.agents/skills/developing-laravel-rust-packages/SKILL.md](.agents/skills/developing-laravel-rust-packages/SKILL.md)。フレームワークAPIを使う前に必ず読み、案内に従って同梱ドキュメント（依存バージョンと一致する公式ガイド一式）を探すこと。依存パッケージのソースコードを直接読むのは、ドキュメントで確認できない場合の最後の手段とする。
+- 主に読むガイド: 同梱ドキュメントの `notifications.md`（あわせて `packages.md`、`http-client.md`、`configuration.md`、`queues.md`、`testing.md`）。パッケージチャネルの仕組み、ルート、キュー、テスト（fake）はここが正。日本語版は https://kawax.biz/jp/rust/notifications 。食い違ったら同梱版が正。
+- 既存コード: `src/lib.rs`（登録）と `src/discord.rs` / `src/line.rs` / `src/telegram.rs` / `src/webhook.rs`（チャネル）。構成の参考にしてよいです。
 - 追加するチャネル側の仕様は、そのサービスの公式ドキュメントで最新情報を確認してください。文字数制限などの上限は公式の値を使い、送信前チェック（`check`）に入れること。
 
 ## 構成
