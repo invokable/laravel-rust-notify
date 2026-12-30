@@ -2,7 +2,7 @@
 name = "laravel-rust-notify"
 version = "0.1.0"
 edition = "2024"
-description = "Additional notification channels (Discord, LINE, Telegram, ...) for Laravel for Rust."
+description = "Additional notification channels (Discord, LINE, Telegram, webhooks, ...) for Laravel for Rust."
 license = "MIT"
 repository = "https://github.com/invokable/laravel-rust-notify"
 keywords = ["laravel", "notifications", "discord", "line", "telegram"]
@@ -12,10 +12,11 @@ exclude = [
 ]
 
 [features]
-default = ["discord", "line", "telegram"]
+default = ["discord", "line", "telegram", "webhook"]
 discord = []
 line = []
 telegram = []
+webhook = []
 
 [dependencies]
 laravel-rust = { version = "0.5.0", default-features = false }

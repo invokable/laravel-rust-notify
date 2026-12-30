@@ -2,7 +2,7 @@
 //!
 //! Laravel ships mail, SMS, and Slack channels. This package adds more in
 //! one crate; enable only the ones you use through Cargo features
-//! (`discord`, `line`, `telegram`; all three are on by default).
+//! (`discord`, `line`, `telegram`, `webhook`; all are on by default).
 //!
 //! Register the service provider in `src/app.rs` so the channels'
 //! configuration sections load from the environment:
@@ -41,6 +41,8 @@ mod discord;
 mod line;
 #[cfg(feature = "telegram")]
 mod telegram;
+#[cfg(feature = "webhook")]
+mod webhook;
 
 #[cfg(feature = "discord")]
 pub use discord::{Discord, DiscordAttachment, DiscordMessage};
@@ -48,6 +50,8 @@ pub use discord::{Discord, DiscordAttachment, DiscordMessage};
 pub use line::{Line, LineConfig, LineMessage};
 #[cfg(feature = "telegram")]
 pub use telegram::{Telegram, TelegramConfig, TelegramMessage};
+#[cfg(feature = "webhook")]
+pub use webhook::{Webhook, WebhookMessage};
 
 use laravel::config::{Config, Env};
 use laravel::foundation::ServiceProvider;
